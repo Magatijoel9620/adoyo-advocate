@@ -3892,6 +3892,52 @@ a.button,
   padding: 20px; background: rgba(10,15,12,.72); backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px); animation: welcome-backdrop-in 220ms ease both;
 }
+
+/* Preserve the existing overlay appearance and centered positioning. */
+.welcome-overlay {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Keep the dialog compact and centered. */
+.welcome-dialog.welcome-guided-dialog {
+  height: min(760px, calc(100dvh - 32px));
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Header stays fixed. */
+.welcome-guided-header {
+  flex: 0 0 auto;
+}
+
+/* Content occupies the remaining dialog height. */
+.welcome-guided-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The only independently scrolling section. */
+.welcome-guided-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+/* Footer stays fixed. */
+.welcome-guided-footer {
+  flex: 0 0 auto;
+}
+
 .welcome-dialog {
   position: relative; display: flex; flex-direction: column; width: min(860px,100%);
   height: min(760px,calc(100dvh - 40px)); max-height: calc(100svh - 40px);
