@@ -143,7 +143,7 @@ export default function Home() {
               <a data-magnetic className="button button-gold" href="#contact">
                 Discuss your matter <ArrowUpRight size={17} />
               </a>
-              <a className="hero-secondary" href="#services">
+              <a className="button button-outline" href="#services">
                 Explore practice areas <ArrowDownRight size={16} />
               </a>
             </div>

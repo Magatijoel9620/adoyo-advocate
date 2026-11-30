@@ -267,6 +267,9 @@ textarea:focus-visible {
   gap: 29px;
   margin-top: 32px;
 }
+.hero-actions .button-outline {
+  margin-top: 0;
+}
 .button {
   display: inline-flex;
   align-items: center;
@@ -1643,18 +1646,30 @@ textarea:focus-visible {
 .theme-toggle svg {
   color: #a17b40;
 }
-.mobile-theme-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 14px;
-  margin-top: 12px;
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--line);
-  cursor: pointer;
+
+/* Mobile header theme icon */
+@media (max-width: 767px) {
+  .header-actions .theme-toggle {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .header-actions .theme-toggle svg {
+    width: 22px !important;
+    height: 22px !important;
+    flex: 0 0 22px;
+    stroke-width: 1.8;
+  }
+
+  .header-actions .theme-toggle span {
+    display: none;
+  }
 }
+
 :root[data-theme="dark"] {
   /* Original Adoyo Law dark palette, restored from the supplied backup. */
   --brand-forest: #111715;
@@ -1800,6 +1815,10 @@ textarea:focus-visible {
   .theme-toggle span {
     display: none;
   }
+  .theme-toggle svg {
+    width: 22px;
+    height: 22px;
+  }
 }
 @media (max-width: 760px) {
   .header-actions {
@@ -1817,10 +1836,6 @@ textarea:focus-visible {
   }
   .mobile-toggle {
     flex-shrink: 0;
-  }
-  .mobile-nav .mobile-theme-toggle {
-    font: 11px var(--sans);
-    justify-content: center;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2690,10 +2705,6 @@ body {
   background: #d2b27e;
   color: #17201b;
 }
-:root[data-theme="dark"] .mobile-theme-toggle {
-  color: #f0f1e9;
-}
-
 @media (max-width: 1050px) {
   .desktop-nav {
     gap: 15px;
@@ -4270,4 +4281,520 @@ a.button,
   .enquiry-modal-close { flex-basis: 40px; width: 40px; height: 40px; }
   .enquiry-modal .form-row { grid-template-columns: 1fr; }
   .enquiry-modal .form-submit { width: 100%; justify-content: center; }
+}
+
+/* --------------------------------------------------------------------------
+   Adoyo Editorial Brass — coordinated button and navigation interaction pass
+   Styling-only layer: existing components, destinations and flows are retained.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --adoyo-motion-fast: 180ms var(--ease-standard);
+  --adoyo-motion-standard: 260ms var(--ease-standard);
+  --adoyo-brass-halo: rgba(195, 161, 107, 0.2);
+}
+
+/* Desktop navigation: centered underline, clearer default contrast. */
+.desktop-nav a {
+  color: #465047;
+  transition: color var(--adoyo-motion-standard);
+}
+.desktop-nav a::after {
+  left: 50%;
+  right: 50%;
+  height: 1.5px;
+  transition: left var(--adoyo-motion-standard), right var(--adoyo-motion-standard);
+}
+.desktop-nav a:hover,
+.desktop-nav a:focus-visible {
+  color: #987341;
+}
+.desktop-nav a:hover::after,
+.desktop-nav a:focus-visible::after {
+  left: 0;
+  right: 0;
+}
+:root[data-theme="dark"] .desktop-nav a {
+  color: rgba(240, 241, 233, 0.86);
+}
+:root[data-theme="dark"] .desktop-nav a:hover,
+:root[data-theme="dark"] .desktop-nav a:focus-visible {
+  color: #e5c995;
+}
+
+/* Primary and secondary actions: tactile feedback without changing the palette. */
+.header-cta,
+.button,
+.mobile-nav-cta,
+.footer-cta,
+.floating-contact,
+.finder-result-actions a,
+.welcome-result-cta {
+  transition:
+    transform var(--adoyo-motion-standard),
+    color var(--adoyo-motion-standard),
+    background-color var(--adoyo-motion-standard),
+    border-color var(--adoyo-motion-standard),
+    box-shadow var(--adoyo-motion-standard);
+}
+.header-cta,
+.button-gold,
+.mobile-nav-cta,
+.footer-cta,
+.floating-contact,
+.welcome-result-cta {
+  box-shadow: 0 7px 20px rgba(20, 28, 23, 0.1);
+}
+.header-cta:hover,
+.button-gold:hover,
+.mobile-nav-cta:hover,
+.footer-cta:hover,
+.floating-contact:hover,
+.welcome-result-cta:hover {
+  box-shadow: 0 12px 27px rgba(20, 28, 23, 0.16), 0 0 0 1px rgba(195, 161, 107, 0.2);
+}
+.header-cta svg,
+.button svg,
+.mobile-nav-cta svg,
+.footer-cta strong svg,
+.floating-contact > svg:last-child,
+.finder-whatsapp-cta svg,
+.welcome-result-cta svg {
+  transition: transform var(--adoyo-motion-standard), color var(--adoyo-motion-standard);
+}
+.header-cta:hover svg,
+.button:hover svg,
+.mobile-nav-cta:hover svg,
+.footer-cta:hover strong svg,
+.floating-contact:hover > svg:last-child,
+.finder-whatsapp-cta:hover svg,
+.welcome-result-cta:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Secondary outline controls: quiet double-edge emphasis on interaction. */
+.button-outline {
+  border-color: rgba(221, 199, 159, 0.9);
+  transition:
+    transform var(--adoyo-motion-standard),
+    color var(--adoyo-motion-standard),
+    background-color var(--adoyo-motion-standard),
+    border-color var(--adoyo-motion-standard),
+    box-shadow var(--adoyo-motion-standard);
+}
+.button-outline:hover,
+.button-outline:focus-visible {
+  border-color: var(--brand-brass);
+  box-shadow: inset 0 0 0 1px rgba(195, 161, 107, 0.45), 0 0 0 1px rgba(195, 161, 107, 0.22);
+}
+.button:active,
+.header-cta:active,
+.mobile-nav-cta:active,
+.footer-cta:active,
+.floating-contact:active,
+.finder-result-actions a:active,
+.welcome-result-cta:active {
+  transform: translateY(1px) scale(0.99);
+}
+.button:disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.62;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Directional cues: retain their existing icons and destinations. */
+.hero-secondary,
+.underlined-link,
+.service-back-link,
+.service-detail a,
+.floating-back-to-top {
+  transition:
+    color var(--adoyo-motion-standard),
+    background-color var(--adoyo-motion-standard),
+    border-color var(--adoyo-motion-standard),
+    box-shadow var(--adoyo-motion-standard),
+    transform var(--adoyo-motion-standard);
+}
+.service-detail a:hover,
+.service-detail a:focus-visible {
+  transform: translate(3px, -3px);
+  box-shadow: 0 5px 14px rgba(20, 28, 23, 0.14), inset 0 0 0 1px rgba(195, 161, 107, 0.35);
+}
+.floating-back-to-top {
+  border: 1px solid rgba(195, 161, 107, 0.65);
+}
+.floating-back-to-top:hover,
+.floating-back-to-top:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(16, 41, 35, 0.22), inset 0 0 0 1px rgba(29, 36, 34, 0.18);
+}
+
+/* Text links: centered brass underline expands outward. */
+.underlined-link {
+  border-bottom-color: transparent;
+  background-image: linear-gradient(var(--brand-brass), var(--brand-brass));
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 30% 1px;
+  transition:
+    background-size var(--adoyo-motion-standard),
+    color var(--adoyo-motion-standard);
+}
+.underlined-link:hover,
+.underlined-link:focus-visible {
+  background-size: 100% 1px;
+}
+.footer-nav-group > a,
+.footer-bottom a,
+.finder-form-link,
+.service-back-link {
+  transition: color var(--adoyo-motion-standard);
+}
+.footer-nav-group > a {
+  position: relative;
+  padding-bottom: 2px;
+  background-image: linear-gradient(var(--brand-brass-soft), var(--brand-brass-soft));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 1px;
+  transition: color var(--adoyo-motion-standard), background-size var(--adoyo-motion-standard);
+}
+.footer-nav-group > a:hover,
+.footer-nav-group > a:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Mobile menu: keep the current panel and rows; add directional feedback. */
+.mobile-nav > a:not(.mobile-nav-cta) {
+  transition:
+    color var(--adoyo-motion-standard),
+    background-color var(--adoyo-motion-standard);
+}
+.mobile-nav > a:not(.mobile-nav-cta) svg {
+  transition: transform var(--adoyo-motion-standard), color var(--adoyo-motion-standard);
+}
+.mobile-nav > a:not(.mobile-nav-cta):hover,
+.mobile-nav > a:not(.mobile-nav-cta):focus-visible {
+  color: #987341;
+  background-color: rgba(195, 161, 107, 0.075);
+}
+.mobile-nav > a:not(.mobile-nav-cta):hover svg,
+.mobile-nav > a:not(.mobile-nav-cta):focus-visible svg {
+  color: var(--brand-brass);
+  transform: translate(3px, -3px);
+}
+.mobile-toggle,
+.theme-toggle,
+.enquiry-modal-close,
+.welcome-close,
+.welcome-guided-footer button,
+.footer-cookie-preferences {
+  transition:
+    color var(--adoyo-motion-fast),
+    background-color var(--adoyo-motion-fast),
+    border-color var(--adoyo-motion-fast),
+    box-shadow var(--adoyo-motion-fast),
+    transform var(--adoyo-motion-fast);
+}
+.mobile-toggle:hover,
+.enquiry-modal-close:hover {
+  border-color: var(--brand-brass);
+  box-shadow: 0 0 0 2px var(--adoyo-brass-halo);
+}
+.theme-toggle:hover {
+  box-shadow: 0 5px 14px rgba(20, 28, 23, 0.08);
+}
+
+/* WhatsApp remains recognisably green; only feedback is refined. */
+.finder-whatsapp-cta:hover,
+.finder-whatsapp-cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(37, 211, 102, 0.16);
+}
+.finder-form-link span {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 1px;
+  text-decoration: none;
+}
+.finder-form-link:hover span,
+.finder-form-link:focus-visible span {
+  color: var(--brand-brass-soft);
+}
+
+/* Finder choices keep their selection design; add only press feedback. */
+.finder-option {
+  transition:
+    background-color var(--adoyo-motion-fast),
+    border-color var(--adoyo-motion-fast),
+    box-shadow var(--adoyo-motion-fast),
+    transform var(--adoyo-motion-fast);
+}
+.finder-option:active {
+  transform: translateX(2px) scale(0.995);
+}
+.finder-option:focus-visible {
+  outline: 2px solid var(--brand-brass-soft);
+  outline-offset: 3px;
+}
+
+/* Modal, welcome and utility actions receive the same restrained feedback. */
+.enquiry-modal-close:hover,
+.welcome-close:hover {
+  border-color: var(--brand-brass);
+  box-shadow: 0 0 0 2px var(--adoyo-brass-halo);
+}
+.welcome-service-card:active,
+.welcome-guided-footer button:active,
+.footer-cookie-preferences:active {
+  transform: scale(0.99);
+}
+
+@media (hover: none) {
+  .mobile-nav > a:not(.mobile-nav-cta):hover {
+    background-color: transparent;
+  }
+  .mobile-nav > a:not(.mobile-nav-cta):hover svg {
+    transform: none;
+  }
+  .header-cta:hover svg,
+  .button:hover svg,
+  .mobile-nav-cta:hover svg,
+  .footer-cta:hover strong svg,
+  .floating-contact:hover > svg:last-child,
+  .finder-whatsapp-cta:hover svg,
+  .welcome-result-cta:hover svg {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-nav a,
+  .desktop-nav a::after,
+  .header-cta,
+  .button,
+  .button svg,
+  .mobile-nav > a,
+  .mobile-nav > a svg,
+  .mobile-nav-cta,
+  .theme-toggle,
+  .mobile-toggle,
+  .footer-cta,
+  .footer-cta strong svg,
+  .footer-nav-group > a,
+  .underlined-link,
+  .service-detail a,
+  .floating-contact,
+  .floating-contact > svg:last-child,
+  .floating-back-to-top,
+  .finder-option,
+  .finder-whatsapp-cta,
+  .finder-whatsapp-cta svg,
+  .finder-form-link,
+  .enquiry-modal-close,
+  .welcome-close,
+  .welcome-service-card,
+  .welcome-result-cta,
+  .welcome-guided-footer button,
+  .footer-cookie-preferences {
+    transition: none !important;
+    animation: none !important;
+  }
+  .header-cta:hover,
+  .button:hover,
+  .mobile-nav > a:hover,
+  .mobile-nav-cta:hover,
+  .footer-cta:hover,
+  .floating-contact:hover,
+  .floating-back-to-top:hover,
+  .finder-option:hover,
+  .finder-whatsapp-cta:hover,
+  .welcome-service-card:hover {
+    transform: none !important;
+  }
+}
+
+/* Focused follow-up: persistent nav state, footer links and hero secondary CTA. */
+.desktop-nav a::after {
+  left: 50%;
+  right: auto;
+  width: 50%;
+  transform: translateX(-50%);
+  transform-origin: center;
+  transition: width 0.25s var(--ease-standard), background-color 0.25s ease;
+}
+.desktop-nav a:hover::after,
+.desktop-nav a:focus-visible::after,
+.desktop-nav a.is-active::after,
+.desktop-nav a[aria-current="location"]::after {
+  width: 100%;
+}
+.desktop-nav a.is-active,
+.desktop-nav a[aria-current="location"] {
+  color: var(--brand-brass) !important;
+}
+
+.footer-nav-group > a,
+.footer-bottom a {
+  position: relative;
+  width: fit-content;
+  text-decoration: none;
+}
+.footer-nav-group > a::after,
+.footer-bottom a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 50%;
+  height: 1px;
+  background: var(--brand-brass);
+  transform: translateX(-50%);
+  transition: width 0.25s var(--ease-standard), background-color 0.25s ease;
+}
+.footer-nav-group > a:hover::after,
+.footer-nav-group > a:focus-visible::after,
+.footer-bottom a:hover::after,
+.footer-bottom a:focus-visible::after {
+  width: 100%;
+}
+
+/* The hero's secondary action gets the same circular brass cue as service actions. */
+.hero-secondary {
+  gap: 12px;
+  min-height: 42px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.hero-secondary svg {
+  box-sizing: content-box;
+  width: 15px;
+  height: 15px;
+  padding: 9px;
+  border: 1px solid var(--brand-brass);
+  border-radius: 50%;
+  color: var(--brand-brass);
+  transition: transform 0.25s var(--ease-standard), background-color 0.25s ease, color 0.25s ease;
+}
+.hero-secondary:hover svg,
+.hero-secondary:focus-visible svg {
+  transform: translate(3px, -3px);
+  background: var(--brand-brass);
+  color: var(--brand-forest-deep);
+}
+
+/* Make button labels comfortably readable without changing their hierarchy. */
+.button,
+.header-cta,
+.mobile-nav-cta,
+.button-outline {
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+}
+.button {
+  font-weight: 700;
+}
+
+/* Explicit theme-aware switcher contrast: icon and label always move together. */
+:root:not([data-theme="dark"]) .theme-toggle:hover,
+:root:not([data-theme="dark"]) .theme-toggle:focus-visible {
+  color: var(--brand-forest-deep);
+  background: rgba(195, 161, 107, 0.18);
+  border-color: var(--brand-brass);
+}
+:root:not([data-theme="dark"]) .theme-toggle:hover svg,
+:root:not([data-theme="dark"]) .theme-toggle:focus-visible svg {
+  color: var(--brand-forest-deep);
+}
+:root[data-theme="dark"] .theme-toggle:hover,
+:root[data-theme="dark"] .theme-toggle:focus-visible {
+  color: #f4f0e5;
+  background: rgba(195, 161, 107, 0.2);
+  border-color: var(--brand-brass-soft);
+}
+:root[data-theme="dark"] .theme-toggle:hover svg,
+:root[data-theme="dark"] .theme-toggle:focus-visible svg {
+  color: var(--brand-brass-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-nav a::after,
+  .footer-nav-group > a::after,
+  .footer-bottom a::after,
+  .hero-secondary svg {
+    transition: none !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .site-header {
+    top: 35px;
+    left: 3%;
+    right: 3%;
+    width: 94%;
+    height: 66px;
+    padding: 0 15px;
+  }
+  .brand {
+    max-width: 174px;
+  }
+  .brand img {
+    max-height: 39px;
+  }
+  .desktop-nav,
+  .header-cta {
+    display: none;
+  }
+  .header-actions {
+    margin-left: auto;
+    margin-right: 8px;
+  }
+  .mobile-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+  }
+  .mobile-nav {
+    display: flex;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 13px 20px 20px;
+    flex-direction: column;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 19px 19px;
+    box-shadow: 0 18px 32px rgba(0, 0, 0, 0.13);
+  }
+  .mobile-nav > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 7px;
+    border-bottom: 1px solid var(--line);
+    font: 18px var(--display);
+  }
+  .mobile-nav > a svg {
+    color: #a17b40;
+  }
+  .mobile-nav .mobile-nav-cta {
+    margin-top: 14px;
+    padding: 15px;
+    border: 0;
+    background: var(--ink);
+    color: var(--white);
+    font: 11px var(--sans);
+    justify-content: center;
+  }
 }
