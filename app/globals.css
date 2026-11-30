@@ -15,6 +15,8 @@
   --color-surface-raised: #faf8f2;
   --color-border: rgba(36, 39, 35, 0.17);
   --color-focus: #c3a16b;
+  --whatsapp-green: #25d366;
+  --whatsapp-green-hover: #128c4a;
 
   --font-mono: "DM Mono", monospace;
   --font-body: "DM Sans", sans-serif;
@@ -3687,8 +3689,8 @@ a.button,
   gap: 10px;
   min-height: 46px;
   padding: 12px 21px;
-  background: #25d366;
-  color: #10251a !important;
+  background: var(--whatsapp-green);
+  color: #fff;
   font-size: 12px !important;
   font-weight: 800 !important;
   text-decoration: none !important;
@@ -3697,7 +3699,7 @@ a.button,
 }
 .finder-whatsapp-cta:hover {
   transform: translateY(-2px);
-  background: #49df80;
+  background: var(--whatsapp-green-hover);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
 }
 .finder-form-link {
@@ -4797,4 +4799,70 @@ a.button,
     font: 11px var(--sans);
     justify-content: center;
   }
+}
+
+/* WhatsApp actions keep a single treatment without changing other CTAs. */
+.whatsapp-cta,
+.whatsapp-cta:hover,
+.whatsapp-cta:focus-visible,
+.whatsapp-cta:active {
+  color: #fff;
+}
+.whatsapp-cta {
+  background-color: var(--whatsapp-green);
+}
+.whatsapp-cta:hover,
+.whatsapp-cta:focus-visible,
+.whatsapp-cta:active {
+  background-color: var(--whatsapp-green-hover);
+}
+.whatsapp-cta svg {
+  color: currentColor;
+}
+
+.whatsapp-text-link,
+.whatsapp-contact-link strong,
+.whatsapp-contact-link .contact-link-icon,
+.whatsapp-contact-link > svg {
+  color: #0b6b38 !important;
+}
+.whatsapp-text-link:hover,
+.whatsapp-text-link:focus-visible,
+.whatsapp-contact-link:hover strong,
+.whatsapp-contact-link:focus-visible strong,
+.whatsapp-contact-link:hover .contact-link-icon,
+.whatsapp-contact-link:focus-visible .contact-link-icon,
+.whatsapp-contact-link:hover > svg,
+.whatsapp-contact-link:focus-visible > svg {
+  color: #074d29 !important;
+}
+.footer-nav-group > a.whatsapp-text-link {
+  background-image: linear-gradient(currentColor, currentColor);
+}
+.whatsapp-text-link::after {
+  background: currentColor;
+}
+
+:root[data-theme="dark"] .whatsapp-text-link,
+:root[data-theme="dark"] .whatsapp-contact-link strong,
+:root[data-theme="dark"] .whatsapp-contact-link .contact-link-icon,
+:root[data-theme="dark"] .whatsapp-contact-link > svg {
+  color: #70e59b !important;
+}
+:root[data-theme="dark"] .whatsapp-text-link:hover,
+:root[data-theme="dark"] .whatsapp-text-link:focus-visible,
+:root[data-theme="dark"] .whatsapp-contact-link:hover strong,
+:root[data-theme="dark"] .whatsapp-contact-link:focus-visible strong,
+:root[data-theme="dark"] .whatsapp-contact-link:hover .contact-link-icon,
+:root[data-theme="dark"] .whatsapp-contact-link:focus-visible .contact-link-icon,
+:root[data-theme="dark"] .whatsapp-contact-link:hover > svg,
+:root[data-theme="dark"] .whatsapp-contact-link:focus-visible > svg {
+  color: var(--whatsapp-green) !important;
+}
+.footer-nav-group > a.whatsapp-text-link {
+  color: #70e59b !important;
+}
+.footer-nav-group > a.whatsapp-text-link:hover,
+.footer-nav-group > a.whatsapp-text-link:focus-visible {
+  color: var(--whatsapp-green) !important;
 }

@@ -57,7 +57,7 @@ export default async function LegalServicePage({ params }: Props) {
           <p className="service-detail-lede">{service.summary}</p>
           <p className="service-detail-description">{service.description}</p>
           <div className="service-detail-actions">
-            <a className="button button-gold" href={whatsapp} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <ArrowUpRight size={17} /></a>
+            <a className="button button-gold whatsapp-cta" href={whatsapp} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <ArrowUpRight size={17} /></a>
             <ServiceEnquiryModal service={service.enquiryService} />
           </div>
           <div className="service-detail-contact-row">
@@ -72,7 +72,7 @@ export default async function LegalServicePage({ params }: Props) {
           <div className="service-detail-list">{service.details.map((item) => <div key={item}><Check size={17} /><span>{item}</span></div>)}</div>
         </div>
         <div className="service-faq"><span className="finder-label">COMMON QUESTIONS</span><h2>A useful place to <em>start.</em></h2>{service.faq.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
-        <div className="service-detail-bottom-cta"><div><span className="finder-label">START A CONVERSATION</span><h2>Have an enquiry about <em>{service.shortTitle.toLowerCase()}?</em></h2><p>Share a brief outline and the firm can review the appropriate next step.</p></div><a className="button button-gold" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> Contact the firm <ArrowUpRight size={16} /></a></div>
+        <div className="service-detail-bottom-cta"><div><span className="finder-label">START A CONVERSATION</span><h2>Have an enquiry about <em>{service.shortTitle.toLowerCase()}?</em></h2><p>Share a brief outline and the firm can review the appropriate next step.</p></div><a className="button button-gold whatsapp-cta" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> Contact the firm <ArrowUpRight size={16} /></a></div>
       </section>
       <footer className="service-detail-footer"><Link href="/">Adoyo J & Company Advocates</Link><span>Malindi, Kenya</span><Link href="/#contact">Contact the firm <ArrowUpRight size={14} /></Link></footer>
     </main>

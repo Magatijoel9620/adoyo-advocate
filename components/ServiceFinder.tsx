@@ -97,7 +97,7 @@ export default function ServiceFinder() {
             <strong>{selected.service}</strong>
             <div className="finder-result-actions">
               <a
-                className="finder-whatsapp-cta"
+                className="finder-whatsapp-cta whatsapp-cta"
                 href={`https://wa.me/254701403467?text=${encodeURIComponent(`Hello, I would like to make an enquiry about ${selected.service}. Could you please guide me on the next step?`)}`}
                 target="_blank"
                 rel="noopener noreferrer"

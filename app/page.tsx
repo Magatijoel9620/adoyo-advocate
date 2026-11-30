@@ -503,6 +503,7 @@ export default function Home() {
               <MoveUpRight size={17} />
             </a>
             <a
+              className="whatsapp-contact-link"
               href="https://wa.me/254701403467"
               target="_blank"
               rel="noreferrer"
@@ -620,6 +621,7 @@ Providing thoughtful legal guidance in Kenya and assisting clients abroad with m
             <a href="mailto:info@adoyolaw.com">info@adoyolaw.com</a>
             <a href="mailto:adoyoadvocate@gmail.com">adoyoadvocate@gmail.com</a>
             <a
+              className="whatsapp-text-link"
               href="https://wa.me/254701403467"
               target="_blank"
               rel="noreferrer"
@@ -662,7 +664,7 @@ Providing thoughtful legal guidance in Kenya and assisting clients abroad with m
         <BackToTopFab />
         <a
           data-magnetic
-          className="floating-contact"
+          className="floating-contact whatsapp-cta"
           href={whatsappContactUrl}
           target="_blank"
           rel="noreferrer"
