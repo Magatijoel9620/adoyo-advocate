@@ -63,6 +63,14 @@ export default function SiteHeader() {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  const toggleTheme = () => {
+    const next: Theme = theme === "light" ? "dark" : "light";
+
+    window.localStorage.setItem("adoyo-theme", next);
+    document.documentElement.dataset.theme = next;
+    window.dispatchEvent(new Event(THEME_EVENT));
+  };
+
   useEffect(() => {
     if (!onHome) return;
 
@@ -123,14 +131,7 @@ export default function SiteHeader() {
     };
   }, []);
 
-  const toggleTheme = () => {
-    const next: Theme = theme === "light" ? "dark" : "light";
 
-    window.localStorage.setItem("adoyo-theme", next);
-    document.documentElement.dataset.theme = next;
-
-    window.dispatchEvent(new Event(THEME_EVENT));
-  };
 
   return (
     <header ref={headerRef} className="site-header">
@@ -174,7 +175,6 @@ export default function SiteHeader() {
           title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
         >
           {theme === "light" ? <Moon size={22} strokeWidth={1.8} /> : <Sun size={22} strokeWidth={1.8} />}
-          <span>{theme === "light" ? "Dark" : "Light"}</span>
         </button>
 
         <a data-magnetic className="header-cta" href={navHref("#contact")}>

@@ -23,6 +23,26 @@
   --font-display: "Playfair Display", Georgia, serif;
   --font-heading: "Manrope", sans-serif;
 
+  /* Hempon readability scale, using Adoyo's existing brand typefaces. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.75rem;
+  --text-4xl: 2rem;
+  --leading-tight: 1.25;
+  --leading-heading: 1.35;
+  --leading-body: 1.5;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --nav-font-size: 0.9375rem;
+  --control-font-size: 1rem;
+  --control-height: 2.875rem;
+
   --radius-control: 999px;
   --radius-card: 18px;
   --radius-panel: 24px;
@@ -57,7 +77,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
 }
 a {
@@ -243,10 +264,10 @@ textarea:focus-visible {
   margin-left: 7px;
 }
 .hero h1 {
-  font: clamp(64px, 7.3vw, 110px)/0.98 var(--display);
+  font: clamp(2.5rem, 6vw, 6.875rem)/var(--leading-tight) var(--display);
   letter-spacing: -0.065em;
   font-weight: 400;
-  margin: 40px 0 27px;
+  margin: 20px 0 27px;
 }
 .hero h1 em,
 .hero h1 span {
@@ -258,8 +279,8 @@ textarea:focus-visible {
 }
 .hero-lede {
   max-width: 420px;
-  font-size: 14px;
-  line-height: 1.9;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   color: #b6bcb3;
   margin: 0;
 }
@@ -277,8 +298,9 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 22px;
-  padding: 15px 18px;
-  font-size: 10px;
+  min-height: 44px;
+  padding: 12px 18px;
+  font-size: var(--text-sm);
   font-weight: 700;
   transition:
     transform 0.25s,
@@ -315,7 +337,7 @@ textarea:focus-visible {
   width: 100%;
   margin-top: auto;
   padding-top: 46px;
-  font: 8px var(--mono);
+  font: var(--text-xs) var(--mono);
   letter-spacing: 0.13em;
   color: #859087;
 }
@@ -1219,7 +1241,7 @@ textarea:focus-visible {
     grid-template-columns: 1fr 0.9fr;
   }
   .hero h1 {
-    font-size: clamp(60px, 7.5vw, 86px);
+    font-size: clamp(40px, 6vw, 86px);
   }
   .hero-visual {
     min-height: 440px;
@@ -1328,11 +1350,11 @@ textarea:focus-visible {
     flex-wrap: wrap;
   }
   .hero h1 {
-    font-size: clamp(58px, 12.4vw, 87px);
-    margin: 32px 0 23px;
+    font-size: clamp(2.5rem, 10vw, 5.4375rem);
+    margin: 20px 0 23px;
   }
   .hero-lede {
-    font-size: 13px;
+    font-size: var(--text-base);
     max-width: 390px;
   }
   .hero-actions {
@@ -1371,7 +1393,7 @@ textarea:focus-visible {
   }
   .hero-footnote {
     padding-top: 28px;
-    font-size: 7px;
+    font-size: var(--text-xs);
   }
   .scroll-cue {
     display: none;
@@ -2164,7 +2186,7 @@ body {
   max-width: 145px;
 }
 .trust-strip strong {
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 .section-pad {
   padding-top: clamp(76px, 8vw, 118px);
@@ -2182,8 +2204,8 @@ body {
 }
 .approach-copy > p:not(.large-copy),
 .firm-copy > p:not(.eyebrow) {
-  font-size: 14px;
-  line-height: 1.9;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   color: #4f584f;
 }
 .large-copy {
@@ -2970,7 +2992,7 @@ body {
     height: 38px;
   }
   .hero h1 {
-    font-size: 56px;
+    font-size: clamp(2.5rem, 10vw, 2.875rem);
   }
   .hero-footnote {
     font-size: 7px;
@@ -4865,4 +4887,162 @@ a.button,
 .footer-nav-group > a.whatsapp-text-link:hover,
 .footer-nav-group > a.whatsapp-text-link:focus-visible {
   color: var(--whatsapp-green) !important;
+}
+
+
+/* Navigation refinement — transparent, borderless floating header. */
+.site-header {
+  position: fixed;
+  top: 43px;
+  left: 4%;
+  right: 4%;
+  width: 92%;
+  min-height: 76px;
+  height: 76px;
+  padding: 0 clamp(18px, 3vw, 42px);
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-header.header-hidden {
+  transform: translate3d(0, -145%, 0);
+}
+.site-header .brand { flex: 0 0 auto; }
+.site-header .desktop-nav { margin-inline: auto; padding-inline: clamp(18px, 3vw, 44px); }
+.site-header .header-actions { margin-left: 0; flex: 0 0 auto; }
+.site-header .mobile-toggle {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+:root[data-theme="dark"] .site-header {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+@media (max-width: 760px) {
+  .site-header {
+    top: 35px; left: 3%; right: 3%; width: 94%;
+    height: 66px; min-height: 66px; padding: 0 10px;
+  }
+  .site-header .header-actions { display: none; }
+  .site-header .mobile-toggle { margin-left: auto; }
+  .site-header .mobile-nav {
+    top: 65px; left: 0; right: 0; width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: 0 18px 32px rgba(0, 0, 0, 0.13);
+  }
+  :root[data-theme="dark"] .site-header .mobile-nav { background: #171d1a; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+}
+
+
+/* Navigation visibility and brand refinements */
+.site-header .brand {
+  overflow: hidden;
+  border-radius: 12px;
+}
+.site-header .brand img {
+  display: block;
+  border-radius: 12px;
+}
+.site-header .desktop-nav {
+  gap: clamp(20px, 2.5vw, 38px);
+}
+.site-header .desktop-nav a {
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.site-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 18px);
+}
+.site-header .header-cta {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 18px;
+  white-space: nowrap;
+}
+.site-header .theme-toggle {
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  gap: 7px;
+}
+.site-header .theme-toggle svg {
+  width: 23px;
+  height: 23px;
+  color: var(--brand-brass);
+  flex: 0 0 auto;
+}
+.site-header .theme-toggle span {
+  font-size: 13px;
+  font-weight: 600;
+}
+.site-header .theme-toggle:hover {
+  background: transparent;
+  color: var(--brand-brass);
+  transform: none;
+  box-shadow: none;
+}
+.site-header .mobile-toggle {
+  width: 48px;
+  height: 48px;
+}
+@media (max-width: 1050px) {
+  .site-header .desktop-nav,
+  .site-header .header-cta { display: none; }
+  .site-header .header-actions { display: flex; margin-left: auto; margin-right: 8px; }
+  .site-header .theme-toggle span { display: none; }
+  .site-header .theme-toggle { width: 46px; min-width: 46px; padding: 0; justify-content: center; }
+  .site-header .mobile-toggle { display: grid; place-items: center; }
+}
+@media (max-width: 760px) {
+  .site-header .header-actions { display: flex; }
+  .site-header .theme-toggle { min-width: 42px; width: 42px; min-height: 42px; height: 42px; }
+  .site-header .mobile-toggle { margin-left: 0; }
+  .site-header .brand { max-width: 190px; }
+  .site-header .brand img { max-height: 43px; }
+}
+
+/* Dark-theme navigation contrast over the hero image. */
+:root[data-theme="dark"] .site-header .desktop-nav a,
+:root[data-theme="dark"] .site-header .desktop-nav a:visited,
+:root[data-theme="dark"] .site-header .mobile-nav a,
+:root[data-theme="dark"] .site-header .mobile-nav a:visited {
+  color: #fff !important;
+}
+:root[data-theme="dark"] .site-header .desktop-nav a:hover,
+:root[data-theme="dark"] .site-header .desktop-nav a:focus-visible,
+:root[data-theme="dark"] .site-header .desktop-nav a.is-active {
+  color: #fff !important;
+}
+:root[data-theme="dark"] .site-header .mobile-toggle,
+:root[data-theme="dark"] .site-header .mobile-toggle svg {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+:root[data-theme="dark"] .site-header .mobile-toggle {
+  background: rgba(23, 29, 26, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+:root[data-theme="dark"] .site-header .theme-toggle {
+  color: #fff !important;
 }

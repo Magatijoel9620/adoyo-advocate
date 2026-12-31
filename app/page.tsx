@@ -116,12 +116,6 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-copy">
-          <Reveal>
-            <p className="eyebrow">
-              <span className="eyebrow-mark" /> INDEPENDENT LEGAL PRACTICE{" "}
-              <span className="eyebrow-no">— 003 / KENYA</span>
-            </p>
-          </Reveal>
           <Reveal delay={0.08}>
             <h1 id="hero-title">
               The law,
@@ -150,9 +144,6 @@ export default function Home() {
           </Reveal>
           <div className="hero-footnote">
             <span>PREPARED. PERSONAL. PURPOSEFUL.</span>
-            <span>
-              01 <b /> 05
-            </span>
           </div>
         </div>
         <div className="hero-visual">
@@ -454,13 +445,13 @@ export default function Home() {
         <div className="office-gallery" aria-label="Inside the firm's office">
           <figure className="office-gallery-main">
             <Image
-              src="/adoyo-office.webp"
-              alt="Adoyo J working at her desk in the firm's office in Malindi"
-              width={1600}
-              height={2100}
+              src="/mld_office.jpg"
+              alt="Front entrance of Adoyo J & Company Advocates in Malindi"
+              width={2976}
+              height={3968}
               sizes="(max-width: 760px) 100vw, 48vw"
             />
-            <figcaption><span>THE WORKSPACE</span><strong>A considered space for legal work.</strong></figcaption>
+            <figcaption><span>THE MALINDI OFFICE</span><strong>A considered space for clear legal counsel.</strong></figcaption>
           </figure>
           <figure className="office-gallery-secondary">
             <Image
