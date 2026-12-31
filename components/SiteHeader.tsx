@@ -183,7 +183,7 @@ export default function SiteHeader() {
       </div>
 
       <button
-        className="mobile-toggle"
+        className={`mobile-toggle${open ? " is-open" : ""}`}
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
