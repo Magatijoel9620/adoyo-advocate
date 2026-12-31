@@ -5093,3 +5093,274 @@ a.button,
     transition: none !important;
   }
 }
+/* Hempon Campaign — Adoyo property renderer */
+.adoyo-campaign-renderer {
+  z-index: 1150;
+  pointer-events: auto;
+  color: #f8f5ed;
+}
+.adoyo-campaign-fixed {
+  position: fixed;
+}
+.adoyo-campaign-inline {
+  position: relative;
+}
+.adoyo-campaign-pos-top {
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.adoyo-campaign-pos-bottom {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.adoyo-campaign-pos-center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.adoyo-campaign-pos-inline {
+  position: relative;
+  inset: auto;
+  transform: none;
+}
+.adoyo-campaign-announcement.adoyo-campaign-pos-top {
+  top: auto;
+  left: auto;
+  transform: none;
+}
+.adoyo-campaign-announcement {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+.adoyo-campaign-announcement-inner {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 9px 20px;
+  border-block: 1px solid rgba(195, 161, 107, 0.38);
+  background: #1d2422;
+  color: #faf8f2;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+.adoyo-campaign-announcement-copy {
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+.adoyo-campaign-announcement-copy strong {
+  color: #e2c28f;
+  font-weight: 700;
+}
+.adoyo-campaign-floating { width: min(27rem, calc(100vw - 2rem)); }
+.adoyo-campaign-contextual { width: min(23rem, calc(100vw - 2rem)); }
+.adoyo-campaign-tile { width: min(22rem, calc(100vw - 2rem)); }
+.adoyo-campaign-in-page {
+  width: min(calc(100% - 2rem), 1400px);
+  margin: 24px auto;
+}
+.adoyo-campaign-card {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid rgba(195, 161, 107, 0.42);
+  border-radius: 5px;
+  background: #1d2422;
+  color: #faf8f2;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+}
+.adoyo-campaign-surface-neutral .adoyo-campaign-card,
+.adoyo-campaign-surface-neutral .adoyo-campaign-announcement-inner {
+  background: #1d2422;
+}
+.adoyo-campaign-surface-emphasis .adoyo-campaign-card,
+.adoyo-campaign-surface-emphasis .adoyo-campaign-announcement-inner {
+  background: #29352f;
+}
+.adoyo-campaign-surface-minimal .adoyo-campaign-card,
+.adoyo-campaign-surface-minimal .adoyo-campaign-announcement-inner {
+  background: #f6f2e9;
+  color: #1d2422;
+}
+.adoyo-campaign-surface-solid .adoyo-campaign-card,
+.adoyo-campaign-surface-solid .adoyo-campaign-announcement-inner {
+  background: #1d2422;
+  border-color: #c3a16b;
+}
+.adoyo-campaign-surface-outlined .adoyo-campaign-card,
+.adoyo-campaign-surface-outlined .adoyo-campaign-announcement-inner {
+  background: transparent;
+  border: 1px solid #c3a16b;
+  color: #1d2422;
+}
+.adoyo-campaign-surface-glass .adoyo-campaign-card,
+.adoyo-campaign-surface-glass .adoyo-campaign-announcement-inner {
+  background: rgba(29, 36, 34, 0.9);
+  backdrop-filter: blur(16px);
+}
+.adoyo-campaign-media {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+.adoyo-campaign-copy {
+  min-width: 0;
+  flex: 1;
+}
+.adoyo-campaign-copy h2 {
+  margin: 0;
+  color: inherit;
+  font: 500 19px/1.3 var(--display);
+}
+.adoyo-campaign-copy > p {
+  margin: 5px 0 0;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.88;
+}
+.adoyo-campaign-align-center .adoyo-campaign-copy,
+.adoyo-campaign-align-center .adoyo-campaign-announcement-copy { text-align: center; }
+.adoyo-campaign-align-right .adoyo-campaign-copy,
+.adoyo-campaign-align-right .adoyo-campaign-announcement-copy { text-align: right; }
+.adoyo-campaign-system-type { font-family: Arial, sans-serif; }
+.adoyo-campaign-cta {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 9px;
+  border: 1px solid #c3a16b;
+  border-radius: 3px;
+  background: #c3a16b;
+  padding: 8px 14px;
+  color: #1d2422;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 160ms ease, background 160ms ease;
+}
+.adoyo-campaign-announcement .adoyo-campaign-cta {
+  min-height: 30px;
+  margin: 0;
+  padding: 6px 12px;
+}
+.adoyo-campaign-cta:hover { filter: brightness(1.08); }
+.adoyo-campaign-close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border: 1px solid rgba(195, 161, 107, 0.5);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.adoyo-campaign-close:hover { background: rgba(195, 161, 107, 0.15); }
+.adoyo-campaign-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  opacity: 0.9;
+}
+.adoyo-campaign-announcement .adoyo-campaign-countdown { margin: 0; }
+.adoyo-campaign-motion-subtle { animation: adoyo-campaign-rise 380ms cubic-bezier(.2,.8,.2,1) both; }
+.adoyo-campaign-motion-fade { animation: adoyo-campaign-fade 320ms ease-out both; }
+.adoyo-campaign-motion-slide { animation: adoyo-campaign-slide 380ms cubic-bezier(.2,.8,.2,1) both; }
+.adoyo-campaign-motion-scale { animation: adoyo-campaign-scale 300ms cubic-bezier(.2,.8,.2,1) both; }
+.adoyo-campaign-motion-none { animation: none; }
+@keyframes adoyo-campaign-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes adoyo-campaign-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes adoyo-campaign-slide { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes adoyo-campaign-scale { from { opacity: 0; scale: .98; } to { opacity: 1; scale: 1; } }
+@media (max-width: 640px) {
+  .adoyo-campaign-fixed { max-width: calc(100vw - 24px); }
+  .adoyo-campaign-pos-top { top: 12px; }
+  .adoyo-campaign-pos-bottom { bottom: 12px; }
+  .adoyo-campaign-mobile-compact.adoyo-campaign-floating,
+  .adoyo-campaign-mobile-compact.adoyo-campaign-contextual,
+  .adoyo-campaign-mobile-compact.adoyo-campaign-tile {
+    width: min(340px, calc(100vw - 24px));
+  }
+  .adoyo-campaign-mobile-compact .adoyo-campaign-card {
+    max-height: min(42svh, 340px);
+    overflow: auto;
+    gap: 10px;
+    border-radius: 5px;
+    padding: 12px;
+  }
+  .adoyo-campaign-mobile-compact .adoyo-campaign-media {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+  }
+  .adoyo-campaign-mobile-compact .adoyo-campaign-copy h2 { font-size: 16px; }
+  .adoyo-campaign-mobile-compact .adoyo-campaign-copy > p { font-size: 12px; }
+  .adoyo-campaign-mobile-full_width.adoyo-campaign-floating,
+  .adoyo-campaign-mobile-full_width.adoyo-campaign-contextual,
+  .adoyo-campaign-mobile-full_width.adoyo-campaign-tile {
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .adoyo-campaign-mobile-full_width .adoyo-campaign-card { border-radius: 0; }
+  .adoyo-campaign-mobile-bottom_sheet.adoyo-campaign-floating,
+  .adoyo-campaign-mobile-bottom_sheet.adoyo-campaign-contextual,
+  .adoyo-campaign-mobile-bottom_sheet.adoyo-campaign-tile {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .adoyo-campaign-mobile-bottom_sheet .adoyo-campaign-card {
+    max-height: 65svh;
+    overflow: auto;
+    border-radius: 14px 14px 0 0;
+    padding: 18px 16px max(18px, env(safe-area-inset-bottom));
+  }
+  .adoyo-campaign-announcement-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 10px;
+    padding: 9px 14px;
+  }
+  .adoyo-campaign-announcement-copy {
+    flex: 1 1 100%;
+    font-size: 12px;
+  }
+  .adoyo-campaign-announcement .adoyo-campaign-cta { min-height: 30px; }
+  .adoyo-campaign-announcement .adoyo-campaign-close { width: 28px; height: 28px; flex-basis: 28px; }
+  .adoyo-campaign-media-mobile-hidden { display: none !important; }
+  .adoyo-campaign-mobile-hidden { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adoyo-campaign-motion-subtle,
+  .adoyo-campaign-motion-fade,
+  .adoyo-campaign-motion-slide,
+  .adoyo-campaign-motion-scale {
+    animation: none !important;
+  }
+}
